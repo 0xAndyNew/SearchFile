@@ -1,0 +1,86 @@
+[package]
+name = "searchfile"
+version = "0.1.0"
+edition = "2024"
+description = "Fast macOS Spotlight-style search for Windows (Windows Service + UI Agent)"
+authors = ["SearchFile"]
+
+[[bin]]
+name = "SearchFile"
+path = "src/main.rs"
+
+[dependencies]
+# GUI (pure Rust)
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+raw-window-handle = "0.6"
+
+# Windows Service & Win32 API (pure Rust)
+windows-service = "0.8"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Shutdown",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# System tray
+tray-icon = "0.28"
+
+# File scanning & watching
+ignore = "0.4"
+notify = "9.0"
+notify-debouncer-mini = "0.8"
+
+# Full-text & fuzzy search (pure Rust: zstd disabled in tantivy)
+nucleo-matcher = "0.3"
+tantivy = { version = "0.27", default-features = false, features = ["mmap", "lz4-compression"] }
+unicode-normalization = "0.1"
+
+# Document extractors (pure Rust)
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2"] }
+quick-xml = "0.42"
+pdf-extract = "0.12"
+
+# Utilities & persistence
+fend-core = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.2"
+bincode = "1.3"
+lz4_flex = "0.14"
+directories = "6.0"
+crossbeam-channel = "0.5"
+rayon = "1.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+arboard = "3.7"
+urlencoding = "2.1"
+
+[build-dependencies]
+embed-manifest = "1.5"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
